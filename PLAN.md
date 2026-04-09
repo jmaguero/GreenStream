@@ -67,12 +67,12 @@ service SensorService {
 
 ## Milestones
 
-- [ ] **M1 — Project Setup**: Go module, Makefile, Docker Compose, directory structure
-- [ ] **M2 — Database Layer**: migrations, TimescaleDB hypertable, pgx connection + insert/query
-- [ ] **M3 — gRPC API**: protobuf definition, code generation, gRPC server skeleton
-- [ ] **M4 — Mock Ingestion**: sensor data generator writing to DB via ingest handler
-- [ ] **M5 — Streaming**: `StreamReadings` RPC polls DB and streams readings to client
-- [ ] **M6 — Wire-up & Smoke Test**: everything runs end-to-end with `docker compose up`
+- [x] **M1 — Project Setup**: Go module, Makefile, Docker Compose, directory structure
+- [x] **M2 — Database Layer**: migrations, TimescaleDB hypertable, pgx connection + insert/query
+- [x] **M3 — gRPC API**: protobuf definition, code generation, gRPC server skeleton
+- [x] **M4 — Mock Ingestion**: sensor data generator writing to DB via ingest handler
+- [x] **M5 — Streaming**: `StreamReadings` RPC polls DB and streams readings to client
+- [x] **M6 — Wire-up & Smoke Test**: everything runs end-to-end with `docker compose up`
 
 ---
 
