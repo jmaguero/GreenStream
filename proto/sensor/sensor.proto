@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package sensor;
+
+option go_package = "github.com/jmaguero/greenstream/gen/sensor";
+
+import "google/protobuf/timestamp.proto";
+
+// SensorReading holds one snapshot of greenhouse sensor values.
+message SensorReading {
+  string greenhouse_id = 1;
+  google.protobuf.Timestamp time = 2;
+  double temperature = 3;  // Celsius
+  double humidity    = 4;  // %
+  double co2         = 5;  // ppm
+  double par_light   = 6;  // µmol/m²/s
+}
+
+message IngestResponse {
+  bool ok = 1;
+}
+
+// StreamRequest selects which greenhouse to stream from.
+message StreamRequest {
+  string greenhouse_id = 1;
+  // poll_interval_ms controls how often the server polls DB (default 1000).
+  int32 poll_interval_ms = 2;
+}
+
+service SensorService {
+  // IngestReading writes one sensor reading to the DB.
+  rpc IngestReading(SensorReading) returns (IngestResponse);
+  // StreamReadings streams live readings for a given greenhouse.
+  rpc StreamReadings(StreamRequest) returns (stream SensorReading);
+}

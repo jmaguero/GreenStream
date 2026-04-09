@@ -74,3 +74,30 @@ func (d *DB) QueryRecent(ctx context.Context, greenhouseID string, limit int) ([
 	}
 	return readings, rows.Err()
 }
+
+// QueryAfter returns readings newer than 'after' for a greenhouse, oldest first.
+func (d *DB) QueryAfter(ctx context.Context, greenhouseID string, after time.Time, limit int) ([]Reading, error) {
+	rows, err := d.pool.Query(ctx,
+		`SELECT time, greenhouse_id, temperature, humidity, co2, par_light
+		 FROM sensor_readings
+		 WHERE greenhouse_id = $1
+		   AND time > $2
+		 ORDER BY time ASC
+		 LIMIT $3`,
+		greenhouseID, after, limit,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var readings []Reading
+	for rows.Next() {
+		var r Reading
+		if err := rows.Scan(&r.Time, &r.GreenhouseID, &r.Temperature, &r.Humidity, &r.CO2, &r.PARLight); err != nil {
+			return nil, err
+		}
+		readings = append(readings, r)
+	}
+	return readings, rows.Err()
+}
